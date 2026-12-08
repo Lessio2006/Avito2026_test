@@ -1,0 +1,11 @@
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Candidate data and generated predictions
+*.csv
+*.zip
+/data/
+/outputs/
