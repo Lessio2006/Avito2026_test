@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "inputs": {
+    "val_data": "data/val.csv",
+    "test_data": "data/test.csv",
+    "val_stack": "outputs/price_stack_service_role/val_predictions.csv",
+    "test_stack": "outputs/price_stack_service_role/answer.csv",
+    "services_results": "outputs/services_llm_kaggle/remote/results",
+    "services_data": "outputs/services_llm_kaggle/dataset",
+    "train_data": "data/train.csv"
+  },
+  "routes": {
+    "Goods": "services_role",
+    "Transport": "services_role",
+    "Realty": "services_role",
+    "Services": "qwen2.5-3b-qlora"
+  },
+  "services_model": {
+    "repository": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "revision_source": "Hugging Face repository history; the original run loaded main",
+    "adapter": "outputs/services_llm_kaggle/remote/results/adapter",
+    "threshold": 0.1875,
+    "rank": 16,
+    "alpha": 32,
+    "epochs": 2,
+    "seed": 731,
+    "batch_size": 2,
+    "accumulation": 8,
+    "max_length": 1024,
+    "quantization": "NF4 4-bit, double quantization",
+    "dtype": "float16",
+    "accelerator": "Tesla T4",
+    "peft_original_version": "0.21.2",
+    "kaggle_kernel": "alessiourskov/services-qlora-9fdd122/1",
+    "kaggle_dataset": "alessiourskov/services-price-input-19337f7a7",
+    "gpu_requirements": [
+      "transformers==4.57.6",
+      "accelerate==1.16.0",
+      "bitsandbytes==0.49.2",
+      "peft==0.21.2",
+      "huggingface-hub==0.36.2"
+    ]
+  },
+  "val_dialogues": 3621,
+  "test_dialogues": 3349,
+  "baseline_macro_f1": 0.8228159805018177,
+  "expected_val": {
+    "Goods": 0.8924558587479936,
+    "Transport": 0.9096989966555183,
+    "Realty": 0.8471337579617835,
+    "Services": 0.7674418604651163,
+    "macro_f1": 0.8541826184576029
+  },
+  "sha256": {
+    "data/val.csv": "19d424038a373db9539ddcbbd61371c309a034bc66d46dbd2610403ff60823e6",
+    "data/test.csv": "65e360217585efa520e1ac7959b6d2a3fab107ea40c38950f76c11f5089b3d4c",
+    "outputs/price_stack_service_role/val_predictions.csv": "fcc1eb19be42743179d8e0b1379f7a933aef3da3986b5d7deeb3c09226324e14",
+    "outputs/price_stack_service_role/answer.csv": "fc5e49e1d59a4cc5697b21b6e8a5006fb243a541018f9924246fa0bbb6fad92c",
+    "outputs/price_stack_service_role/report.json": "8fb819339087e76b2ea31ad44d7c979429e11b55f42bb308d5d6c36a2a4069ee",
+    "outputs/services_ensemble/models.pt": "e7d3c72391dbcde0fcdeaa3222e0e4fe946ce1eda7901078f8efec2458f71b2a",
+    "outputs/services_llm_kaggle/remote_metadata/services-qlora-9fdd122.py": "98d86c83ab2574e16ae7fa91f93459aca673cb96b6ce18977ad1d51eb210a9ec",
+    "outputs/services_llm_kaggle/remote/results/report.json": "d9db299b52804acd92a63736db7a5e2eed8bf4e7e8221576e29fa4393c61db33",
+    "outputs/services_llm_kaggle/remote/results/val_predictions.csv": "50ca64d4d3322616ff8b4f451e10eddf5d44bd70bb8455cc092629da8ea70f51",
+    "outputs/services_llm_kaggle/remote/results/answer_services.csv": "0857ee1343147298e026d196c8128af601229c98ce827898e1398567c107ff93",
+    "outputs/services_llm_kaggle/remote/results/adapter/adapter_config.json": "6c02929c983c16dd5baa5c9266d820016209045c2e9e7bb6402d4bed32e2ce36",
+    "outputs/services_llm_kaggle/remote/results/adapter/adapter_model.safetensors": "56a6f33d05bdf2d768c4ca0f60180ad0b42347f566cb0cf92bc45813149a9454",
+    "outputs/services_llm_kaggle/remote/results/adapter/added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+    "outputs/services_llm_kaggle/remote/results/adapter/chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "outputs/services_llm_kaggle/remote/results/adapter/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "outputs/services_llm_kaggle/remote/results/adapter/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "outputs/services_llm_kaggle/remote/results/adapter/tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+    "outputs/services_llm_kaggle/remote/results/adapter/tokenizer_config.json": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+    "outputs/services_llm_kaggle/remote/results/adapter/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "outputs/services_llm_kaggle/dataset/services_fit.jsonl": "cac15e3f4b8be698a1fd4805d8d8429c85998fe7491a339e8079fd329bcee0f9",
+    "outputs/services_llm_kaggle/dataset/services_holdout.jsonl": "597c3cd8509dfe63975006e01e51167c79b2bf9272d5c0326df59e8642180d9c",
+    "outputs/services_llm_kaggle/dataset/services_manifest.json": "df48c828fe990fee9447e8015aa7b58e1cc1a93d655fae9b3140e78b989a7bd2",
+    "outputs/services_llm_kaggle/dataset/services_test.jsonl": "d0e7e9aa791f4f5cf5b4ca3eda309f0a784f98422ae8b40d50ad0500f11bff51",
+    "outputs/services_llm_kaggle/dataset/services_val.jsonl": "4d0db6207b3750a6878c23ba2c6a410f4a013eda001f8704ac05eac251ad831a",
+    "data/train.csv": "5a6312e4e1d2df940e194647ea6775b120170caf9e820641b8490e01b34e3d70"
+  },
+  "local_stack_environment": {
+    "python": "3.14.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  }
+}

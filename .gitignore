@@ -1,4 +1,6 @@
 .venv/
+.env
+.env.*
 .idea/
 __pycache__/
 *.py[cod]
@@ -9,3 +11,7 @@ __pycache__/
 *.zip
 /data/
 /outputs/
+*.joblib
+*.safetensors
+*.pt
+*.jsonl
